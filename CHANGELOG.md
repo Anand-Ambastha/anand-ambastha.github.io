@@ -3,7 +3,7 @@
 All notable changes to this site, newest first. Dates are 2026. Each release is also a git tag; the full commit list is in `git log`.
 
 ## v1.7 - 31 Oct
-- Publications: "Kumar, A." is bold and white in every author list.
+- Publications: "Kumar, A." is bold and white everywhere it appears, including the "please cite" line.
 - Publications: the FiO+LS poster entry now says it is accepted for paper publication.
 - Publications: added a "View the poster" button to the FiO+LS 2026 poster entry (Climatology-Aware Satellite Optical Channel Model), opening the poster in the viewer at original size.
 - Visitor counter in the footer of every page (abacus counter service; each browser counted once, nothing shown if the service is unreachable). Privacy page updated to say so.

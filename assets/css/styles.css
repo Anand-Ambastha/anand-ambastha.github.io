@@ -516,4 +516,4 @@ html:not(.city-bg) .city-stage, .city.is-off .city-hint { display: none; }
 .restricted p { color: var(--muted); font-size: 14.5px; line-height: 1.55; margin: 0; }
 .restricted .req { display: inline-block; margin-top: 10px; font-size: 14px; }
 
-.authors .me { color: var(--fg); font-weight: 600; }
+.me { color: var(--fg); font-weight: 600; }
