@@ -3,6 +3,7 @@
 All notable changes to this site, newest first. Dates are 2026. Each release is also a git tag; the full commit list is in `git log`.
 
 ## v1.7 - 31 Oct
+- Publications: added a "View the poster" button to the FiO+LS 2026 poster entry (Climatology-Aware Satellite Optical Channel Model), opening the poster in the viewer at original size.
 - Visitor counter in the footer of every page (abacus counter service; each browser counted once, nothing shown if the service is unreachable). Privacy page updated to say so.
 - No em dashes anywhere on the site: checked every page, post, script and hosted file; the one left (a sentence in the DCN lab report PDF) is now written with commas.
 - Home: the university name links to ipu.ac.in, styled like the surrounding text (no blue, no underline).
