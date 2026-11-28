@@ -3,6 +3,7 @@
 All notable changes to this site, newest first. Dates are 2026. Each release is also a git tag; the full commit list is in `git log`.
 
 ## v1.7 - 31 Oct
+- Publications: every entry has a Cite button that opens a dialog with the full citation in APA and BibTeX, each with a copy button (assets/js/cite.js; the data sits in the page).
 - Publications: "Kumar, A." is bold and white everywhere it appears, including the "please cite" line, and "Ambastha, A." on the paddy report.
 - Publications: the FiO+LS poster entry now says it is accepted for paper publication.
 - Publications: added a "View the poster" button to the FiO+LS 2026 poster entry (Climatology-Aware Satellite Optical Channel Model), opening the poster in the viewer at original size.
