@@ -5,7 +5,7 @@ All notable changes to this site, newest first. Dates are 2026. Each release is 
 ## v1.7 - 31 Oct
 - Publications: removed the written "If you use this work, please cite it" line under the micro project report; the Cite button now carries the citation.
 - Marked the CMU 11-785 paddy project as audited (Publications entry and its citation, Projects card, blog post).
-- Publications: every entry has a Cite button that opens a dialog with the full citation in APA and BibTeX, each with a copy button (assets/js/cite.js; the data sits in the page).
+- Publications: every entry has a Cite button that opens a dialog with a format dropdown (APA 7, MLA 9, Chicago 17, Harvard, IEEE, Vancouver, ACS, BibTeX, RIS) and a copy button; it remembers the last format used (assets/js/cite.js; the data sits in the page).
 - Publications: "Kumar, A." is bold and white everywhere it appears, including the "please cite" line, and "Ambastha, A." on the paddy report.
 - Publications: the FiO+LS poster entry now says it is accepted for paper publication.
 - Publications: added a "View the poster" button to the FiO+LS 2026 poster entry (Climatology-Aware Satellite Optical Channel Model), opening the poster in the viewer at original size.
