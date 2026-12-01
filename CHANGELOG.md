@@ -3,6 +3,7 @@
 All notable changes to this site, newest first. Dates are 2026. Each release is also a git tag; the full commit list is in `git log`.
 
 ## v1.7 - 31 Oct
+- Publications: new "Manuscripts under review" section with SCALE-Q, the climatology-aware channel modeling paper and the verify-in-the-loop surrogate optimization paper, each with an Under review badge and a Cite button.
 - Publications: removed the written "If you use this work, please cite it" line under the micro project report; the Cite button now carries the citation.
 - Marked the CMU 11-785 paddy project as audited (Publications entry and its citation, Projects card, blog post).
 - Publications: every entry has a Cite button that opens a dialog with a format dropdown (APA 7, MLA 9, Chicago 17, Harvard, IEEE, Vancouver, ACS, BibTeX, RIS) and a copy button; it remembers the last format used (assets/js/cite.js; the data sits in the page).

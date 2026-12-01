@@ -15,7 +15,7 @@
     else if (r.kind === 'inproceedings' && r.book) s += t + '. In ' + r.bookApa + ' (pp. ' + r.pages.replace('-', '–') + '). ' + r.publisher + '.';
     else if (r.kind === 'inproceedings') s += t + (r.note ? ' [' + r.note + ']' : '') + '. ' + r.venue + (r.place ? ', ' + r.place : '') + '.';
     else if (r.kind === 'techreport') s += t + ' [' + r.type + ', ' + r.institution + ']' + (r.publisher ? '. ' + r.publisher : '') + '.';
-    else s += t + ' [' + r.type + ']. ' + r.institution + '.';
+    else s += t + ' [' + r.type + ']' + (r.institution ? '. ' + r.institution : '') + '.';
     var l = link(r); return l ? s + ' ' + l : s;
   }
   function key(r) { return r.authors[0].split(',')[0].toLowerCase() + r.year + r.id.split('-')[0].replace(/[^a-z]/g, ''); }
@@ -36,7 +36,7 @@
   /* ---- other styles ---- */
   function nm(a) { var i = a.indexOf(','); return i < 0 ? { last: a, ini: '' } : { last: a.slice(0, i), ini: a.slice(i + 1).trim() }; }
   function ini0(x) { return x.ini ? x.ini + ' ' : ''; }                       // "A. "
-  function tidy(s) { return s.replace(/\s+/g, ' ').replace(/\.\.+/g, '.').replace(/ ,/g, ',').replace(/,\s*\./g, '.').replace(/,\s*$/, '').replace(/\s+\./g, '.').replace(/\.\s*\.$/, '.').trim(); }
+  function tidy(s) { return s.replace(/,\s*\]/g, ']').replace(/,\s*,/g, ',').replace(/\. \./g, '.').replace(/\. ,/g, ',').replace(/\u201D ,\s*/g, '\u201D ').replace(/\s+/g, ' ').replace(/\.\.+/g, '.').replace(/ ,/g, ',').replace(/,\s*\./g, '.').replace(/,\s*$/, '').replace(/\s+\./g, '.').replace(/\.\s*\.$/, '.').trim(); }
   function pg(r) { return r.pages ? r.pages.replace('-', '–') : ''; }
   function kindOf(r) { return r.kind === 'article' ? 'j' : r.kind === 'incollection' ? 'c' : (r.kind === 'inproceedings' && r.book) ? 'p' : r.kind === 'inproceedings' ? 'k' : 'r'; }
   function when(r) { return (r.month ? r.month + ' ' : '') + r.year; }
@@ -81,7 +81,7 @@
     var au = A.join(', '), k = kindOf(r), L = r.doi ? 'doi:' + r.doi : r.url ? 'Available from: ' + r.url : '';
     var x = k === 'j' ? r.title + '. ' + r.journal + '. ' + r.year + '. ' + L : k === 'c' ? r.title + '. In: ' + r.editor + ', editor. ' + r.book + '. ' + r.publisher + '; ' + r.year + '. Chapter ' + r.chapter
       : k === 'p' ? r.title + '. In: ' + r.book + '. ' + r.address + ': ' + r.publisher + '; ' + r.year + '. p. ' + pg(r) + '. ' + L : k === 'k' ? r.title + '. Paper presented at: ' + r.venue + '; ' + when(r) + (r.place ? '; ' + r.place : '')
-      : r.title + ' [' + r.type + ']. ' + r.institution + '; ' + r.year + '. ' + L;
+      : r.title + ' [' + r.type + ']. ' + (r.institution ? r.institution + '; ' : '') + r.year + '. ' + L;
     return tidy(au + '. ' + x + (/[.\w]$/.test(x.trim()) && !/\.$/.test(x.trim()) ? '.' : ''));
   }
   function acs(r) {
@@ -89,11 +89,11 @@
     var k = kindOf(r), L = link(r);
     var x = k === 'j' ? r.title + '. ' + r.journal + ' ' + r.year + '. ' + L : k === 'c' ? r.title + '. In ' + r.book + '; ' + r.editor + ', Ed.; ' + r.publisher + ', ' + r.year + '; Chapter ' + r.chapter
       : k === 'p' ? r.title + '. In ' + r.book + '; ' + r.publisher + ': ' + r.address + ', ' + r.year + '; pp ' + pg(r) + '. ' + L : k === 'k' ? r.title + '. Presented at ' + r.venue + (r.place ? ', ' + r.place : '') + ', ' + when(r)
-      : r.title + '; ' + r.type + '; ' + r.institution + ', ' + r.year + '. ' + L;
+      : r.title + '; ' + r.type + ', ' + (r.institution ? r.institution + ', ' : '') + r.year + '. ' + L;
     return tidy(au + (/\.$/.test(au) ? '' : '.') + ' ' + x + (/\.$/.test(x.trim()) ? '' : '.'));
   }
   function ris(r) {
-    var k = kindOf(r), ty = { j: 'JOUR', c: 'CHAP', p: 'CPAPER', k: 'CPAPER', r: r.kind === 'misc' ? 'SLIDE' : 'RPRT' }[k], o = ['TY  - ' + ty];
+    var k = kindOf(r), ty = { j: 'JOUR', c: 'CHAP', p: 'CPAPER', k: 'CPAPER', r: /^Manuscript/.test(r.type || '') ? 'UNPB' : r.kind === 'misc' ? 'SLIDE' : 'RPRT' }[k], o = ['TY  - ' + ty];
     r.authors.forEach(function (a) { o.push('AU  - ' + a); });
     o.push('TI  - ' + r.title); o.push('PY  - ' + r.year);
     var c = r.journal || r.book || r.venue; if (c) o.push('T2  - ' + c);
