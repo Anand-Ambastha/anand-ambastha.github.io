@@ -3,6 +3,7 @@
 All notable changes to this site, newest first. Dates are 2026. Each release is also a git tag; the full commit list is in `git log`.
 
 ## v1.7 - 31 Oct
+- Bumped the stylesheet version on every page so browsers load the new styles instead of an old cached copy.
 - Blog: new collapsible folder "Quantum Key Distribution Annual School" with 2025 and 2026 folders inside, both showing "Coming soon. Stay tuned." until posts are added. A post goes in a folder by setting `category: school-2025` or `school-2026`.
 - Publications: new "Manuscripts under review" section with SCALE-Q, the climatology-aware channel modeling paper and the verify-in-the-loop surrogate optimization paper, each with an Under review badge.
 - Publications: removed the written "If you use this work, please cite it" line under the micro project report; the Cite button now carries the citation.
