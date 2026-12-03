@@ -229,7 +229,8 @@
     var b = e.target.closest && e.target.closest('button[data-share]');
     if (!b) return;
     e.preventDefault(); e.stopPropagation();
-    var url = 'https://anand-ambastha.github.io/blog/#' + b.getAttribute('data-share');
+    var SHARE = { 'qkd-school': 'qkd-school/', 'qkd-school-2025': 'qkd-school/2025/', 'qkd-school-2026': 'qkd-school/2026/' };
+    var url = 'https://anand-ambastha.github.io/blog/' + SHARE[b.getAttribute('data-share')];
     var done = function () { var o = b.textContent; b.textContent = 'Link copied'; setTimeout(function () { b.textContent = o; }, 1600); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { window.prompt('Copy this link', url); });
     else window.prompt('Copy this link', url);

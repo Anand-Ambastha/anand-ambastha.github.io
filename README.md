@@ -408,3 +408,12 @@ cd scripts/city && npm install && npm run build
 
 - Anand (site owner)
 - Photon (AI assistant)
+
+
+## School folder share pages
+
+Each folder under **Quantum Key Distribution Annual School** on the Blog page has a Copy link button. The links point to small pages (`blog/qkd-school/`, `blog/qkd-school/2025/`, `blog/qkd-school/2026/`) that carry the folder's own preview picture and title, then send the visitor to the folder. A link with a `#` fragment cannot have its own preview, which is why these pages exist. To change a title, subtitle or picture, edit `FOLDERS` in `scripts/build_folders.py` and run:
+
+```
+python3 scripts/build_folders.py
+```
