@@ -21,15 +21,15 @@ MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 ACC = (127, 178, 255)
 
 FOLDERS = [
-    dict(slug="qkd-school", path="blog/qkd-school", hash="qkd-school", up="../", big=None,
+    dict(slug="qkd-school", path="blog/qkd-school", hash="qkd-school", up="../../", big=None,
          title="Quantum Key Distribution Annual School",
          sub="Frank takeaways from the school, year by year.",
          desc="Frank takeaways from the Quantum Key Distribution Annual School, 2025 and 2026, by Anand Kumar."),
-    dict(slug="qkd-school-2025", path="blog/qkd-school/2025", hash="qkd-school-2025", up="../../", big="2025",
+    dict(slug="qkd-school-2025", path="blog/qkd-school/2025", hash="qkd-school-2025", up="../../../", big="2025",
          title="Quantum Key Distribution Annual School 2025",
          sub="Frank takeaways from the 2025 school.",
          desc="Frank takeaways from the Quantum Key Distribution Annual School 2025, by Anand Kumar."),
-    dict(slug="qkd-school-2026", path="blog/qkd-school/2026", hash="qkd-school-2026", up="../../", big="2026",
+    dict(slug="qkd-school-2026", path="blog/qkd-school/2026", hash="qkd-school-2026", up="../../../", big="2026",
          title="Quantum Key Distribution Annual School 2026",
          sub="Frank takeaways from the 2026 school.",
          desc="Frank takeaways from the Quantum Key Distribution Annual School 2026, by Anand Kumar."),
