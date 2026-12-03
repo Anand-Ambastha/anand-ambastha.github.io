@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="../assets/css/styles.css?v=7">
+<link rel="stylesheet" href="../assets/css/styles.css?v=8">
 </head>
 <body>
 <header class="nav">
@@ -103,15 +103,15 @@
   </section>
 
   <section class="blog-group" id="g-school" style="padding-top: 24px;">
-    <details class="folder" open>
-      <summary><span class="f-title">Quantum Key Distribution Annual School</span><span class="f-sub">Frank takeaways from the school, year by year.</span></summary>
+    <details class="folder" id="qkd-school" open>
+      <summary><span class="f-title">Quantum Key Distribution Annual School</span><span class="f-sub">Frank takeaways from the school, year by year.</span><button type="button" class="f-share" data-share="qkd-school" aria-label="Copy link to the Quantum Key Distribution Annual School folder">Copy link</button></summary>
       <div class="f-body">
-        <details class="folder sub" id="g-school-2025" open>
-          <summary><span class="f-title">2025</span></summary>
+        <details class="folder sub" id="g-school-2025" data-key="qkd-school-2025" open>
+          <summary><span class="f-title">2025</span><button type="button" class="f-share" data-share="qkd-school-2025" aria-label="Copy link to the 2025 folder">Copy link</button></summary>
           <div class="post-list" id="list-school-2025"></div>
         </details>
-        <details class="folder sub" id="g-school-2026" open>
-          <summary><span class="f-title">2026</span></summary>
+        <details class="folder sub" id="g-school-2026" data-key="qkd-school-2026" open>
+          <summary><span class="f-title">2026</span><button type="button" class="f-share" data-share="qkd-school-2026" aria-label="Copy link to the 2026 folder">Copy link</button></summary>
           <div class="post-list" id="list-school-2026"></div>
         </details>
       </div>
@@ -163,7 +163,7 @@
 </main>
 
 <script src="../assets/js/blog.js?v=3"></script>
-<script src="../assets/js/blog-city.js?v=3"></script>
+<script src="../assets/js/blog-city.js?v=4"></script>
 <script>
 (function () {
   var filters = document.getElementById('filters');
@@ -215,6 +215,26 @@
     }).join('');
   }
 
+  var KEYS = { 'qkd-school': 'qkd-school', 'qkd-school-2025': 'g-school-2025', 'qkd-school-2026': 'g-school-2026' };
+  function focusFolder() {
+    var k = ''; try { k = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+    var id = KEYS[k]; if (!id) return;
+    var el = document.getElementById(id); if (!el) return;
+    document.getElementById('g-school').hidden = false; el.hidden = false;
+    var outer = document.getElementById('qkd-school'); outer.open = true; el.open = true;
+    setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 250);
+  }
+  window.addEventListener('hashchange', focusFolder);
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button[data-share]');
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var url = 'https://anand-ambastha.github.io/blog/#' + b.getAttribute('data-share');
+    var done = function () { var o = b.textContent; b.textContent = 'Link copied'; setTimeout(function () { b.textContent = o; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { window.prompt('Copy this link', url); });
+    else window.prompt('Copy this link', url);
+  });
+
   filters.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-tag]');
     if (!b) return;
@@ -229,6 +249,7 @@
     posts = p;
     chips(); draw(); drawLinkedIn();
     if (window.BlogCityUI) BlogCityUI.init(p);
+    focusFolder();
   }).catch(function () {
     document.getElementById('list-thoughts').innerHTML = '<p class="notice">Posts could not be loaded. Refresh the page to try again.</p>';
   });

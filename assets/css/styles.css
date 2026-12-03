@@ -531,3 +531,8 @@ html:not(.city-bg) .city-stage, .city.is-off .city-hint { display: none; }
 .folder.sub > summary { padding: 10px 0; }
 .folder.sub .f-title { font-size: clamp(18px, 2.4vw, 22px); font-family: var(--font-mono); letter-spacing: .02em; }
 .folder.sub .post-list { padding: 14px 0 6px; }
+.folder .f-share { font: 500 12px var(--font-mono); letter-spacing: .04em; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; align-self: center; transition: color .2s ease, border-color .2s ease; }
+.folder .f-share:hover { color: var(--fg); border-color: var(--muted); }
+.folder.sub > summary .f-share { margin-left: auto; }
+.folder > summary .f-sub + .f-share { margin-left: 4px; }
+.folder { scroll-margin-top: 96px; }

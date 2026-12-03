@@ -158,7 +158,10 @@
     sec.hidden = false;
     var wantOn = store('blogCity') !== 'off', deep = '';
     try { deep = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+    var folder = /^qkd-school(-20(25|26))?$/.test(deep);   // links to the school folders show the list, not the city
+    if (folder) wantOn = false;
     setEnabled(wantOn, false);
+    if (folder) { try { history.replaceState(null, '', location.pathname + location.search + '#' + deep); } catch (e) {} }
     if (wantOn && !seen() && !(deep && bySlug[deep])) startIntro();
     function fail() { sec.hidden = true; root.classList.remove('city-bg', 'city-open'); if (intro) endIntro(true); }
     var s = document.createElement('script'); s.src = stage.getAttribute('data-bundle');
