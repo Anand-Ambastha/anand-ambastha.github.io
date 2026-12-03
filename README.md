@@ -149,7 +149,7 @@ Then open <http://localhost:8000>. Pages open at `/research/`, `/blog/` and so o
 | `tags` | No | List in square brackets, such as `[qkd, satellite]`. Used for filter buttons. |
 | `summary` | No | Text for the post card. If missing, the first lines of the post are used. |
 | `draft` | No | Set to `true` to hide the post until it is ready. |
-| `category` | No | Set to `project` to list the post under **Project blogs**, or to `personal` to list it under **Personal and fun**, the last group on the Blog page. Leave it out and the post appears under **My thoughts**, the first group. |
+| `category` | No | Set to `project` to list the post under **Project blogs**, or to `personal` to list it under **Personal and fun**, the last group on the Blog page. Set it to `school-2025` or `school-2026` to list the post in that year's folder under **Quantum Key Distribution Annual School**. Leave it out and the post appears under **My thoughts**, the first group. |
 
 ### Build step for posts
 

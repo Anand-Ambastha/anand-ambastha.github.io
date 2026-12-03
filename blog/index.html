@@ -102,6 +102,22 @@
     <div class="post-list" id="list-projects"></div>
   </section>
 
+  <section class="blog-group" id="g-school" style="padding-top: 24px;">
+    <details class="folder" open>
+      <summary><span class="f-title">Quantum Key Distribution Annual School</span><span class="f-sub">Frank takeaways from the school, year by year.</span></summary>
+      <div class="f-body">
+        <details class="folder sub" id="g-school-2025" open>
+          <summary><span class="f-title">2025</span></summary>
+          <div class="post-list" id="list-school-2025"></div>
+        </details>
+        <details class="folder sub" id="g-school-2026" open>
+          <summary><span class="f-title">2026</span></summary>
+          <div class="post-list" id="list-school-2026"></div>
+        </details>
+      </div>
+    </details>
+  </section>
+
   <section class="blog-group" id="g-linkedin" style="padding-top: 24px;" hidden>
     <div class="sec-head"><h2>From LinkedIn</h2><p>Recent updates from my LinkedIn feed.</p></div>
     <div class="post-list" id="list-linkedin"></div>
@@ -154,8 +170,15 @@
   var groups = [
     { key: 'thoughts', empty: 'Nothing here yet. Posts will appear soon.' },
     { key: 'projects', empty: 'No project blogs yet.' },
-    { key: 'personal', empty: 'Nothing here yet.' }
+    { key: 'personal', empty: 'Nothing here yet.' },
+    { key: 'school-2025', empty: 'Coming soon. Stay tuned.' },
+    { key: 'school-2026', empty: 'Coming soon. Stay tuned.' }
   ];
+  function groupOf(c) {
+    if (c === 'project') return 'projects';
+    if (c === 'personal' || c === 'school-2025' || c === 'school-2026') return c;
+    return 'thoughts';
+  }
   var posts = [], active = 'All';
 
   var li = [];
@@ -171,13 +194,15 @@
     groups.forEach(function (g) {
       var sec = document.getElementById('g-' + g.key), list = document.getElementById('list-' + g.key);
       var items = posts.filter(function (p) {
-        var cat = p.category === 'project' ? 'projects' : (p.category === 'personal' ? 'personal' : 'thoughts');
+        var cat = groupOf(p.category);
         var inGroup = cat === g.key;
         return inGroup && (active === 'All' || p.tags.indexOf(active) > -1);
       });
       sec.hidden = active !== 'All' ? !items.length : false;
       list.innerHTML = items.length ? items.map(Blog.card).join('') : '<p class="notice">' + g.empty + '</p>';
     });
+    var school = document.getElementById('g-school');
+    school.hidden = active !== 'All' && document.getElementById('g-school-2025').hidden && document.getElementById('g-school-2026').hidden;
   }
 
   function chips() {

@@ -517,3 +517,17 @@ html:not(.city-bg) .city-stage, .city.is-off .city-hint { display: none; }
 .restricted .req { display: inline-block; margin-top: 10px; font-size: 14px; }
 
 .me { color: var(--fg); font-weight: 600; }
+
+/* Blog folders (collapsible groups) */
+.folder > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.folder > summary::-webkit-details-marker { display: none; }
+.folder > summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); transition: transform .2s ease; flex: none; align-self: center; margin-right: 2px; }
+.folder[open] > summary::before { transform: rotate(45deg); }
+.folder .f-title { font-family: var(--font-display, inherit); font-size: clamp(22px, 3vw, 30px); line-height: 1.2; color: var(--fg); }
+.folder .f-sub { color: var(--muted); font-size: 14.5px; }
+.folder > summary:hover .f-title { color: var(--accent); }
+.folder > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+.folder .f-body { padding: 8px 0 0 22px; }
+.folder.sub > summary { padding: 10px 0; }
+.folder.sub .f-title { font-size: clamp(18px, 2.4vw, 22px); font-family: var(--font-mono); letter-spacing: .02em; }
+.folder.sub .post-list { padding: 14px 0 6px; }
