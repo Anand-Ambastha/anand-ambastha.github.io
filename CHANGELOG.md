@@ -3,7 +3,7 @@
 All notable changes to this site, newest first. Dates are 2026. Each release is also a git tag; the full commit list is in `git log`.
 
 ## v1.7 - 31 Oct
-- Blog folders: each school folder has a Copy link button and its own share picture. The links are blog/qkd-school/, blog/qkd-school/2025/ and blog/qkd-school/2026/ (small pages that carry the preview and send the visitor on); the plain blog/#qkd-school, #qkd-school-2025 and #qkd-school-2026 links also work. Opening one skips the city intro, opens the folder and scrolls to it. Built by scripts/build_folders.py.
+- Blog folders: each school folder has a Copy link button and its own share picture (plain text on the starry background, naming the SwissMAP Research Station). The links are blog/qkd-school/, blog/qkd-school/2025/ and blog/qkd-school/2026/ (small pages that carry the preview and send the visitor on); the plain blog/#qkd-school, #qkd-school-2025 and #qkd-school-2026 links also work. Opening one skips the city intro, opens the folder and scrolls to it. Built by scripts/build_folders.py.
 - Bumped the stylesheet version on every page so browsers load the new styles instead of an old cached copy.
 - Blog: new collapsible folder "Quantum Key Distribution Annual School" with 2025 and 2026 folders inside, both showing "Coming soon. Stay tuned." until posts are added. A post goes in a folder by setting `category: school-2025` or `school-2026`.
 - Publications: new "Manuscripts under review" section with SCALE-Q, the climatology-aware channel modeling paper and the verify-in-the-loop surrogate optimization paper, each with an Under review badge.
