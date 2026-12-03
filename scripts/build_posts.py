@@ -46,6 +46,23 @@ def parse(path):
     return meta, body
 
 
+def linkify_bare(text):
+    """A web address alone on a line becomes a link (Python-Markdown does not do this by itself).
+    YouTube addresses read "Watch the video"; the site's player opens them on the same page."""
+    out, fence = [], False
+    for line in text.split("\n"):
+        if line.strip().startswith("```"):
+            fence = not fence
+        m = None if fence else re.match(r"^\s*(https?://\S+?)\s*$", line)
+        if m:
+            u = m.group(1)
+            yt = re.match(r"https?://(www\.|m\.)?(youtube\.com|youtu\.be)/", u)
+            out.append("[%s](%s)" % ("Watch the video" if yt else u, u))
+        else:
+            out.append(line)
+    return "\n".join(out)
+
+
 def protect_math(text):
     store = []
     def keep(m):
@@ -138,7 +155,7 @@ TEMPLATE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="../../assets/css/styles.css?v=8">
+<link rel="stylesheet" href="../../assets/css/styles.css?v=9">
 </head>
 <body>
 <header class="nav">
@@ -199,7 +216,7 @@ def main():
 
     for i, p in enumerate(posts):
         m = p["meta"]; title = m.get("title", p["slug"])
-        text, store = protect_math(p["body"])
+        text, store = protect_math(linkify_bare(p["body"]))
         h = markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists"])
         h = fix_links(restore_math(h, store))
         words = len(text_of(h).split())

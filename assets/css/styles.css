@@ -536,3 +536,4 @@ html:not(.city-bg) .city-stage, .city.is-off .city-hint { display: none; }
 .folder.sub > summary .f-share { margin-left: auto; }
 .folder > summary .f-sub + .f-share { margin-left: 4px; }
 .folder { scroll-margin-top: 96px; }
+.folder .f-note { margin: 12px 0 4px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
