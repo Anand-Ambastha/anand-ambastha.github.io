@@ -3,6 +3,7 @@
 All notable changes to this site, newest first. Dates are 2026. Each release is also a git tag; the full commit list is in `git log`.
 
 ## v1.7 - 31 Oct
+- CV: header now links the personal website (LinkedIn, GitHub and Website shown as short links).
 - CV: publications section now follows the website headings (Published and accepted, Manuscripts under review, Thesis and reports, Presentation slides) and adds the SocProS paper, the three manuscripts and the reports.
 - Blog posts: a web address alone on a line now becomes a link (YouTube ones read "Watch the video" and play the whole video in the built-in player). The school folder carries the line "Independent takeaways by Anand Kumar. Not affiliated with or endorsed by the SwissMAP Research Station."
 - Blog folders: each school folder has a Copy link button and its own share picture (plain text on the starry background, naming the SwissMAP Research Station). The links are blog/qkd-school/, blog/qkd-school/2025/ and blog/qkd-school/2026/ (small pages that carry the preview and send the visitor on); the plain blog/#qkd-school, #qkd-school-2025 and #qkd-school-2026 links also work. Opening one skips the city intro, opens the folder and scrolls to it. Built by scripts/build_folders.py.
