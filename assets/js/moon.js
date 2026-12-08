@@ -15,6 +15,7 @@
     load('visitors');
     if (Date.now() < Date.UTC(2026, 10, 9, 1, 30, 0)) load('diwali');
     if (Date.now() < Date.UTC(2026, 11, 25, 21, 30, 0)) load('christmas'); // home and blog index only; self-expiring
+    if (Date.now() < Date.UTC(2027, 0, 3, 18, 30, 0)) load('newyear'); // home and blog index only; starts 26 Dec, self-expiring
   } catch (e) {}
 })();
 /* Background moon: a lit sphere drawn from a lunar texture map; it turns as the page scrolls.
