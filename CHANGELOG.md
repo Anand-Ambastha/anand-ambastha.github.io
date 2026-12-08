@@ -3,6 +3,7 @@
 All notable changes to this site, newest first. Dates are 2026. Each release is also a git tag; the full commit list is in `git log`.
 
 ## v1.7 - 31 Oct
+- Christmas theme: four swaying stockings under the header and a lit Christmas tree with gifts at the foot of each page (stockings hidden on phones).
 - Christmas and New Year themes now show on every page, not only the home page and blog index.
 - New Year theme for the home page and blog index: gold stars along the top, drifting confetti, soft fireworks and a "Happy New Year 2027" note. Starts when Christmas ends (26 Dec 03:00 IST) and runs through 3 Jan, then switches itself off (assets/js/newyear.js).
 - Christmas theme now starts on 8 Dec (was 24 Dec) and still ends 26 Dec 03:00 IST.
