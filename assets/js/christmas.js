@@ -1,8 +1,8 @@
 /* Christmas theme for the home page and the blog index only.
-   Active 24 Dec 2026 18:00 IST to 26 Dec 2026 03:00 IST, then does nothing. */
+   Active 8 Dec 2026 00:00 IST to 26 Dec 2026 03:00 IST, then does nothing. */
 (function () {
   'use strict';
-  var START = Date.UTC(2026, 11, 24, 12, 30, 0); // 24 Dec 18:00 IST
+  var START = Date.UTC(2026, 11, 7, 18, 30, 0);  // 8 Dec 00:00 IST
   var END = Date.UTC(2026, 11, 25, 21, 30, 0);   // 26 Dec 03:00 IST
   var p = location.pathname.replace(/index\.html$/, '');
   if (!(p === '/' || p === '/blog/' || p === '/blog')) return;
